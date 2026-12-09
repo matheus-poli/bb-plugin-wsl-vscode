@@ -14,8 +14,8 @@ editor.
 - `bb code <file> --line 42` opens a file at a line.
 - `bb code status` shows the detected VS Code launcher and distro.
 
-In the app, each thread has a **VS Code** button in its header and an
-**Open in VS Code (WSL)** entry in its menu.
+In the app, the user opens VS Code from bb's own **Open in** menu in the
+thread header; this plugin doesn't add buttons.
 
 Settings (`bb plugin config wsl-vscode`): `codePath` (VS Code's `bin/code`
 launcher on /mnt/c; empty = auto-detect) and `distro` (empty = detect with

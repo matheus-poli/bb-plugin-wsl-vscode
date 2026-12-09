@@ -1,10 +1,10 @@
-// bb-plugin-wsl-vscode: open a thread's workspace (or a file in it) in the
-// Windows VS Code, attached to this WSL distro through the Remote - WSL
-// extension.
+// bb-plugin-wsl-vscode: `bb code` opens a thread's workspace (or a file in
+// it) in the Windows VS Code, attached to this WSL distro through the
+// Remote - WSL extension.
 //
-// bb's own "Open in" targets only exist on macOS hosts. Here the bb server
-// runs inside WSL as a systemd service, where WSL interop works but
-// WSL_DISTRO_NAME is not set. Without it, VS Code's `bin/code` launcher does
+// The app UI is bb's own "Open in" menu (it runs `code` from PATH); this
+// plugin covers the CLI and agents. The bb server runs inside WSL as a
+// systemd service, where WSL interop works but WSL_DISTRO_NAME is not set. Without it, VS Code's `bin/code` launcher does
 // not detect WSL and starts Code.exe with a Linux path. We set it ourselves.
 import { spawn, execFile } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";

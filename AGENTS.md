@@ -4,19 +4,23 @@ Guidance for coding agents working on this repository.
 
 ## What this is
 
-A bb plugin. It opens a thread's workspace or a file in the Windows VS Code,
-attached to WSL, from a thread header button, a thread menu entry, and the
-`bb code` CLI. The README covers behavior and settings for users.
+A bb plugin. Its `bb code` CLI opens a thread's workspace or a file in the
+Windows VS Code, attached to WSL, and it ships an agent skill for it. The
+README covers behavior and settings for users.
+
+It has no app UI on purpose. bb's own "Open in" menu covers the app on Linux
+since 0.50, as long as a `code` shim is on PATH (see the README). Version 0.1
+had a header button and a menu entry; they were removed in 0.2 as duplicates.
+Don't add them back.
 
 ## Layout
 
 | Path | Role |
 | --- | --- |
-| `package.json` | npm package plus the bb manifest (`bb` key: name, description, icon, `server`, `app`) |
-| `server.ts` | Server side: settings, launcher and distro detection, the RPC contract, the `bb code` CLI |
-| `app.tsx` | Frontend: two `experimental_threadAction` slots that call the `open_environment` RPC |
+| `package.json` | npm package plus the bb manifest (`bb` key: name, description, icon, `server`) |
+| `server.ts` | Everything: settings, launcher and distro detection, the RPC contract, the `bb code` CLI |
 | `skills/wsl-vscode/SKILL.md` | Agent skill shipped with the plugin, telling agents when and how to use `bb code` |
-| `components/`, `hooks/`, `lib/`, `components.json` | shadcn/ui scaffolding from the bb plugin template; not used by `app.tsx` right now |
+| `components/`, `hooks/`, `lib/`, `components.json` | shadcn/ui scaffolding from the bb plugin template; unused while there is no app |
 | `dist/` | Build output; generated, git-ignored |
 
 The plugin id is `wsl-vscode`.
@@ -33,13 +37,13 @@ bb code status                       # smoke test: should print "ready"
 ```
 
 There are no automated tests. Before calling a change done, run the typecheck,
-reload the plugin, and exercise the path you touched: `bb code status`,
-`bb code <file> --line N`, or the button in the app.
+reload the plugin, and exercise the path you touched: `bb code status`
+or `bb code <file> --line N`.
 
 ## How it works, and why
 
-- bb's built-in "Open in" targets only exist on macOS hosts, which is why this
-  plugin exists at all.
+- The RPC (`open_environment`, `status`) has no caller inside this repo now.
+  It stays as a stable entry point for other plugins or a future UI.
 - The bb server runs in WSL as a systemd service, without `WSL_DISTRO_NAME`.
   VS Code's `bin/code` launcher needs that variable to detect WSL; without it,
   Code.exe gets a Linux path and opens it as a Windows one. `launch()` sets the
@@ -53,7 +57,7 @@ reload the plugin, and exercise the path you touched: `bb code status`,
 
 Keep these when changing the server:
 
-- The app sends an `environmentId`, never a path. The server resolves the
+- RPC callers send an `environmentId`, never a path. The server resolves the
   checkout through `bb.sdk.environments.get`.
 - An RPC `file` must stay inside the environment root (`insideRoot`). Reject
   anything that escapes it.
@@ -67,15 +71,14 @@ Keep these when changing the server:
 ## Conventions
 
 - TypeScript in strict mode; ES modules; `zod` schemas for RPC input and output.
-- Keep the RPC contract in `server.ts` and import its type in `app.tsx`
-  (`useRpc<typeof rpcContract>`), so both sides stay in sync.
+- Keep the RPC contract exported from `server.ts`, so a frontend can import
+  its type (`useRpc<typeof rpcContract>`).
 - User-facing strings are short and say what to do next (see `problem()`).
 - When behavior, commands or settings change, update `README.md` and
   `skills/wsl-vscode/SKILL.md` in the same change.
 - Bump `version` in `package.json` for user-visible changes.
 - The SDK version is pinned in `devDependencies` (`@get-bb/plugin-sdk`) and
-  required in `engines`. Raise both together, and check the `experimental_*`
-  slot APIs still exist when you do.
+  required in `engines`. Raise both together.
 
 ## References
 

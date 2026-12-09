@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-wsl-vscode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "engines": {
     "bb": ">=0.50",
@@ -8,12 +8,11 @@
   },
   "bb": {
     "name": "VS Code (WSL)",
-    "description": "Open a thread's workspace or a file in the Windows VS Code, attached to WSL through Remote - WSL.",
+    "description": "`bb code`: open a workspace or file in the Windows VS Code, attached to WSL through Remote - WSL.",
     "branding": {
       "icon": "Code"
     },
-    "server": "./server.ts",
-    "app": "./app.tsx"
+    "server": "./server.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.1",
