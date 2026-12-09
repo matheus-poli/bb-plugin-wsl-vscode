@@ -35,21 +35,18 @@ bb code status              # show the detected launcher and distro
 
 ## Install
 
-The repository is private, so install it from a local clone:
-
 ```sh
-git clone git@github.com:matheus-poli/bb-plugin-wsl-vscode.git ~/Projects/bb-plugin-wsl-vscode
-bb plugin install path:$HOME/Projects/bb-plugin-wsl-vscode
+bb plugin install git:https://github.com/matheus-poli/bb-plugin-wsl-vscode.git
 bb code status
 ```
 
 bb builds the plugin on install. `bb code status` should end with `ready`.
 
-To install it straight from GitHub instead, bb needs access to the private repo
-over SSH:
+To hack on it, install from a local clone instead:
 
 ```sh
-bb plugin install git:git@github.com:matheus-poli/bb-plugin-wsl-vscode.git
+git clone https://github.com/matheus-poli/bb-plugin-wsl-vscode.git ~/Projects/bb-plugin-wsl-vscode
+bb plugin install path:$HOME/Projects/bb-plugin-wsl-vscode
 ```
 
 ## Settings
